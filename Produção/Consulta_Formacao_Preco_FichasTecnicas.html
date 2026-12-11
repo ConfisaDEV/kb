@@ -2,10 +2,42 @@
 title: Consulta Formação de Preços de Fichas Técnicas
 description: 
 published: true
-date: 2026-12-10T18:26:14.907Z
+date: 2026-12-11T16:30:40.387Z
 tags: 
 editor: ckeditor
 dateCreated: 2026-12-10T18:26:14.907Z
 -->
 
-<p>Neste Artigo</p>
+<h1><strong>Atualização do custo e do preço de venda dos produtos fabricados</strong></h1>
+<p>No Confisa ERP, o custo de um produto fabricado vem da sua <strong>ficha técnica ativa</strong>: <strong>materiais</strong>, <strong>processos</strong> (mão de obra), <strong>despesas</strong> e <strong>depreciação</strong>. A partir desse custo, somando a <strong>margem de venda</strong> e os percentuais de <strong>ICMS</strong>, <strong>despesas de venda</strong>, <strong>juros</strong> e <strong>CSSL + IRPJ</strong>, o sistema calcula o <strong>preço sugerido</strong> do produto.</p>
+<p>É muito importante salientar que o preço sugerido <strong>não altera sozinho o preço de venda do produto</strong>. Ele só é gravado no cadastro do produto quando o preço é <strong>conferido e autorizado</strong> no módulo <strong>'PRD0081 - Consulta formação de preço das fichas técnicas'</strong>. Além disso, só podemos incluir em pedido um produto fabricado com o <strong>preço conferido</strong> na ficha técnica ativa.</p>
+<p>Neste artigo, veremos como atualizar o custo das matérias-primas, conferir as fichas, ajustar a margem e gravar o novo preço de venda dos produtos.</p>
+<p>[GIF 1: abrir o Cadastro de matérias-primas, alterar o preço de custo de um item e gravar]</p>
+<p><strong>Figura 1:</strong> Atualização do preço de custo da matéria-prima.</p>
+<p>O primeiro passo é manter atualizado o <strong>preço de custo das matérias-primas</strong>. Ele é atualizado automaticamente ao lançarmos a <strong>nota fiscal de entrada</strong> da compra, ou manualmente pelo módulo <strong>'CAD0037 - Cadastro de matérias-primas'</strong>, alterando o campo <strong>“Preço de custo”</strong> e gravando.</p>
+<p>Ao gravar, o sistema leva o novo custo para <strong>todas as fichas técnicas ativas</strong> que usam essa matéria-prima. Não é necessário abrir as fichas uma a uma.</p>
+<p>Devemos dar atenção especial às matérias-primas com <strong>custo simbólico</strong> no cadastro (por exemplo, R$ 0,001), em que o custo real foi informado somente na ficha técnica. Quando esse custo do cadastro for levado para as fichas, o custo do produto ficará abaixo do real. Por isso, antes de atualizar os preços, <strong>confira o preço de custo dessas matérias-primas no cadastro</strong>.</p>
+<p>[GIF 2: abrir o PRD0081, preencher os filtros (Ficha = Ativos, Preço conferido, Vendido nos últimos meses, Qtde fichas = 0) e clicar em Buscar]</p>
+<p><strong>Figura 2:</strong> Consulta da formação de preço das fichas técnicas.</p>
+<p>Com o custo das matérias-primas atualizado, abrimos o módulo <strong>'PRD0081 - Consulta formação de preço das fichas técnicas'</strong> e informamos os filtros desejados. Podemos filtrar por <strong>produto</strong>, por <strong>cliente</strong> (produtos vinculados ao cliente), pela <strong>situação da ficha</strong> (“Ativos”, “Inativos” ou “Ambos”), pelo <strong>preço conferido</strong> (“Sim”, “Não” ou “Ambos”), pelo <strong>período de cadastro da ficha</strong> e pelos produtos <strong>vendidos nos últimos meses</strong>.</p>
+<p>O campo <strong>“Qtde fichas”</strong> limita a quantidade de fichas exibidas. Para trazer todas as fichas que atendem aos filtros, informe <strong>0</strong>. Ao clicar em <strong>“Buscar”</strong>, o sistema recalcula cada ficha; com muitas fichas, a consulta pode levar alguns minutos.</p>
+<p>Na lista, as linhas <strong>verdes</strong> são fichas ativas e as <strong>vermelhas</strong>, inativas. Para cada ficha, temos o <strong>Valor materiais</strong>, o <strong>Valor custo</strong> (materiais, processos, despesas e depreciação), a <strong>% Margem venda</strong>, o <strong>Preço sugerido</strong>, o <strong>Preço ajustado</strong> e o <strong>Preço de venda atual</strong>, que é o preço gravado hoje no cadastro do produto.</p>
+<p>Antes de autorizar qualquer preço, devemos <strong>comparar o “Preço ajustado” com o “Preço de venda atual”</strong>. Se o preço ajustado ficou muito abaixo do atual, confira a ficha: pode haver material com custo desatualizado, processo sem custo ou margem baixa. Para isso, selecione a ficha e clique em <strong>“Abrir a ficha”</strong>.</p>
+<p>[GIF 3: selecionar uma ficha, clicar em Consultar alteração no custo, mudar o filtro Ficha para Ambos, buscar o produto, conferir a nova revisão e clicar em Ativar a ficha]</p>
+<p><strong>Figura 3:</strong> Atualizando o custo da ficha e ativando a nova revisão.</p>
+<p>Uma ficha criada a partir de outra (<strong>“Copiar e Colar”</strong>) mantém os custos que a ficha de origem tinha. Para trazer para ela o custo atual de todas as matérias-primas, selecionamos a ficha e clicamos em <strong>“Consultar alteração no custo”</strong>. Se algum custo mudou, o sistema informa <strong>“Alteração encontrada. Cópia efetuada com sucesso.”</strong> e cria uma <strong>nova revisão</strong> da ficha com os custos atualizados.</p>
+<p>É muito importante salientar que essa nova revisão é criada <strong>inativa</strong>: a ficha em uso pelo produto continua a mesma. Para utilizá-la, mudamos o filtro <strong>“Ficha”</strong> para <strong>“Ambos”</strong>, buscamos o produto e localizamos a nova revisão, que é a de número maior. Após conferir o <strong>Valor materiais</strong> e o <strong>Valor custo</strong>, selecionamos a revisão e clicamos em <strong>“Ativar a ficha”</strong>. Só depois disso devemos conferir o preço, pois conferir a revisão antiga mantém o custo antigo.</p>
+<p>Caso o valor dos materiais da nova revisão fique muito abaixo do esperado, <strong>não ative a revisão</strong>: verifique antes o preço de custo das matérias-primas no cadastro.</p>
+<p>[GIF 4: alterar a % Margem venda de uma ficha com o lápis e gravar; depois informar a % Margem acima da grade e clicar em Aplicar margem em todas as fichas abaixo]</p>
+<p><strong>Figura 4:</strong> Ajuste da margem de venda.</p>
+<p>Para ajustar a margem de <strong>uma ficha</strong>, selecionamos a linha, clicamos no <strong>lápis</strong>, alteramos a <strong>% Margem venda</strong> (ou o <strong>%CSSL + IRPJ</strong>) e gravamos. O preço sugerido é recalculado na hora.</p>
+<p>Para aplicar a mesma margem a <strong>todas as fichas da lista</strong>, informamos o percentual no campo <strong>“% Margem”</strong>, acima da lista, e clicamos no botão <strong>“Aplicar margem em todas as fichas abaixo”</strong>.</p>
+<p>Devemos dar atenção especial a dois pontos: o percentual informado <strong>substitui</strong> a margem de cada ficha listada, não é somado a ela; e toda ficha que tem a margem alterada volta a <strong>“não conferida”</strong>, ficando o produto <strong>bloqueado nos pedidos</strong> até que o preço seja conferido novamente. Por isso, aplique a margem somente a um grupo de fichas que possa ser conferido em seguida.</p>
+<p>[GIF 5: selecionar a ficha, clicar na seta de Preço conferido e autorizado, escolher Atualizar para o novo preço, confirmar e clicar em Buscar para ver o novo Preço de venda atual]</p>
+<p><strong>Figura 5:</strong> Conferindo e autorizando o preço de venda.</p>
+<p>Por fim, para gravar o novo preço no cadastro do produto, selecionamos a ficha, clicamos na seta ao lado de <strong>“Preço conferido e autorizado”</strong> e escolhemos uma das opções: <strong>“Atualizar para o novo preço”</strong>, que grava o <strong>Preço ajustado</strong> como preço de venda do produto, ou <strong>“Manter o preço atual de cadastro”</strong>, que marca o preço como conferido sem alterar o preço de venda.</p>
+<p>Após confirmar, a coluna <strong>“Preço conferido e autorizado”</strong> passa para <strong>“Sim”</strong> e o produto fica liberado para os pedidos. A coluna <strong>“Preço de venda atual”</strong> mostra o novo valor depois que clicamos em <strong>“Buscar”</strong> novamente. A conferência é feita <strong>uma ficha por vez</strong>.</p>
+<p>[GIF 6: no PRD0081, clicar em Exportar; na PRD0008, abrir uma ficha, clicar em Imprimir e escolher Ficha de custo]</p>
+<p><strong>Figura 6:</strong> Exportação da consulta e impressão da ficha de custo.</p>
+<p>Para analisar os custos e preços, podemos clicar em <strong>“Exportar”</strong> no próprio módulo <strong>'PRD0081 - Consulta formação de preço das fichas técnicas'</strong> e gerar uma planilha com as fichas listadas. Usando o filtro de <strong>cliente</strong>, a planilha traz somente os produtos daquele cliente.</p>
+<p>Já o detalhamento de um produto, com <strong>matérias-primas</strong>, <strong>processos</strong> e <strong>preço</strong>, pode ser impresso pelo módulo <strong>'PRD0008 - Ficha técnica de produtos'</strong>: abrimos a ficha, clicamos em <strong>“Imprimir”</strong> e escolhemos a opção <strong>“Ficha de custo”</strong>.</p>
